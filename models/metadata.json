@@ -1,0 +1,37 @@
+{
+  "name": "PCValue RandomForestRegressor",
+  "version": "0.1.0",
+  "data_source": "synthetic-demo",
+  "data_source_by_type": {
+    "laptop": "synthetic-demo",
+    "desktop": "synthetic-demo"
+  },
+  "warning_by_type": {
+    "laptop": "ДЕМО: модель обучена на синтетических примерах. Прогноз не является реальной рыночной оценкой.",
+    "desktop": "ДЕМО: модель обучена на синтетических примерах. Прогноз не является реальной рыночной оценкой."
+  },
+  "trained_utc": "2026-12-20T12:01:21.980528+00:00",
+  "features": [
+    "cpu",
+    "gpu",
+    "brand",
+    "ram_gb",
+    "storage_gb",
+    "age_years",
+    "condition",
+    "screen_inches"
+  ],
+  "metrics": {
+    "laptop": {
+      "samples": 1700,
+      "mae_eur": 85.7,
+      "r2": 0.865
+    },
+    "desktop": {
+      "samples": 1700,
+      "mae_eur": 82.63,
+      "r2": 0.86
+    }
+  },
+  "warning": "ДЕМО: модель обучена на синтетических примерах. Прогноз не является реальной рыночной оценкой."
+}

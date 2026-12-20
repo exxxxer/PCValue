@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="PCValue — учебный сервис оценки стоимости ПК и ноутбуков.">
+  <title>{% block title %}Главная{% endblock %} · PCValue</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержимому</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="PCValue — главная">
+        <span class="brand-mark" aria-hidden="true">P</span><span>PCValue</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        {% if username %}
+          <a href="{{ url_for('estimate') }}" {% if request.endpoint == 'estimate' %}aria-current="page"{% endif %}>Оценка</a>
+          <a href="{{ url_for('history') }}" {% if request.endpoint == 'history' %}aria-current="page"{% endif %}>История</a>
+          <span class="user-chip">{{ username }}</span>
+          <form class="inline" action="{{ url_for('logout') }}" method="post">
+            {{ logout_form.hidden_tag() }}
+            <button type="submit" class="nav-exit">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Войти</a>
+          <a class="nav-button" href="{{ url_for('register') }}">Регистрация</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main id="content">
+      {% with msgs = get_flashed_messages(with_categories=true) %}
+        {% if msgs %}
+          <div class="flash-stack" aria-live="polite">
+            {% for cat, message in msgs %}<div class="flash {{ cat }}">{{ message }}</div>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <span>PCValue · 2026</span>
+      <span class="footer-note">Учебный проект · Flask / FastAPI / PostgreSQL</span>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

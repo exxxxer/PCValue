@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-aside"><span class="eyebrow">PCVALUE / АККАУНТ</span><h1>Вход в<br><span>систему</span></h1><p>Оценки и история доступны в личном кабинете.</p></div>
+  <section class="auth-card" aria-labelledby="login-heading">
+    <h2 id="login-heading">Войти</h2>
+    <p class="muted">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">{{ form.username.label }}{{ form.username(autocomplete='username') }}{% for e in form.username.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+      <div class="field">{{ form.password.label }}{{ form.password(autocomplete='current-password') }}{% for e in form.password.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+      {{ form.submit(class_='button primary full') }}
+    </form>
+  </section>
+</div>
+{% endblock %}

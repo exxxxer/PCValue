@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Новая оценка{% endblock %}
+{% block content %}
+<div class="page-title"><span class="eyebrow">ОЦЕНКА УСТРОЙСТВА</span><h1>Новая оценка</h1><p>Укажите характеристики компьютера.</p></div>
+<div class="dashboard-grid">
+  <section class="panel form-panel" aria-labelledby="spec-heading">
+    <div class="panel-heading"><h2 id="spec-heading">Характеристики</h2></div>
+    <form method="post" id="estimate-form" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">{{ form.device_type.label }}{{ form.device_type(id='device_type') }}{% for e in form.device_type.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+      <div class="form-grid">
+        <div class="field">{{ form.cpu.label }}{{ form.cpu() }}{% for e in form.cpu.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.gpu.label }}{{ form.gpu() }}{% for e in form.gpu.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.brand.label }}{{ form.brand() }}{% for e in form.brand.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.condition.label }}{{ form.condition() }}{% for e in form.condition.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.ram_gb.label }}{{ form.ram_gb(min=4,max=128,step=4) }}{% for e in form.ram_gb.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.storage_gb.label }}{{ form.storage_gb(min=64,max=8192,step=64) }}{% for e in form.storage_gb.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field">{{ form.age_years.label }}{{ form.age_years(min=0,max=15) }}{% for e in form.age_years.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+        <div class="field" id="screen-field">{{ form.screen_inches.label }}{{ form.screen_inches(id='screen_inches',min=0,max=20,step='.1') }}{% for e in form.screen_inches.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</div>
+      </div>
+      {{ form.submit(class_='button primary full estimate-submit') }}
+    </form>
+  </section>
+  <aside class="panel result-panel" aria-labelledby="result-heading">
+    <div class="panel-heading"><h2 id="result-heading">Результат</h2></div>
+    {% if result %}
+      <div class="result-active" aria-live="polite">
+        <div class="result-label">Прогноз модели</div>
+        <div class="result-amount">{{ '{:,.0f}'.format(result.predicted_price_rub|float).replace(',', ' ') }} <small>₽</small></div>
+        <p class="result-warning">{{ result.warning }}</p>
+        <div class="result-divider"></div>
+        <div class="result-line"><span>Алгоритм</span><strong>Random Forest</strong></div>
+        <div class="result-line"><span>Версия</span><strong>{{ result.model_version }}</strong></div>
+        <a href="{{ url_for('history') }}" class="button ghost full">Перейти в историю</a>
+      </div>
+    {% else %}
+      <div class="result-empty"><div class="result-placeholder" aria-hidden="true">—</div><h3>Прогноз появится здесь</h3><p>Заполните форму и нажмите «Оценить компьютер».</p></div>
+      <p class="result-note">Учебная модель. Данные синтетические, рыночная точность не подтверждена.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

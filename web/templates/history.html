@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}История оценок{% endblock %}
+{% block content %}
+<div class="page-title history-title"><div><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h1>История оценок</h1><p>Последние 50 результатов.</p></div><a class="button primary smaller" href="{{ url_for('estimate') }}">Новая оценка <span aria-hidden="true">↗</span></a></div>
+<section class="panel history-panel" aria-label="Сохранённые прогнозы">
+  {% if entries %}
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Дата</th><th scope="col">Устройство</th><th scope="col">Процессор</th><th scope="col">Видеокарта</th><th scope="col">ОЗУ</th><th scope="col">Прогноз</th></tr></thead>
+      <tbody>{% for row in entries %}<tr>
+        <td class="mono">{{ row.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td><span class="device-type">{{ 'Ноутбук' if row.input_data.device_type == 'laptop' else 'ПК' }}</span></td>
+        <td>{{ row.input_data.cpu }}</td><td>{{ row.input_data.gpu }}</td><td>{{ row.input_data.ram_gb }} ГБ</td>
+        <td class="amount-cell">{{ '{:,.0f}'.format(row.prediction|float).replace(',', ' ') }} {{ "₽" if row.input_data.get("currency", "EUR") == "RUB" else "€" }}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  {% else %}
+    <div class="no-records"><h2>История пока пуста</h2><p>Первая оценка появится здесь.</p><a class="button ghost" href="{{ url_for('estimate') }}">Оценить устройство</a></div>
+  {% endif %}
+</section>
+{% endblock %}

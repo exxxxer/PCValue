@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Оценка компьютеров{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow">ПК И НОУТБУКИ</div>
+    <h1 id="hero-title">Оценка стоимости<br><span>компьютера</span></h1>
+    <p class="lead">Введите характеристики устройства и получите прогноз модели.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('estimate') if username else url_for('register') }}">Оценить устройство <span aria-hidden="true">↗</span></a>
+      {% if not username %}<a class="button ghost" href="{{ url_for('login') }}">Уже есть аккаунт</a>{% endif %}
+    </div>
+    <p class="disclaimer"><strong>Учебная версия.</strong> Модели обучены на синтетических данных. Это не рыночная оценка.</p>
+  </div>
+  <aside class="preview-card" aria-label="Пример вводимых характеристик">
+    <div class="preview-top"><span>Пример конфигурации</span><span class="preview-code">01 / PC</span></div>
+    <div class="preview-device"><span class="device-symbol" aria-hidden="true">▣</span><div><span class="overline">ТИП УСТРОЙСТВА</span><strong>Системный блок</strong></div></div>
+    <dl class="preview-specs">
+      <div><dt>Процессор</dt><dd>AMD Ryzen 5</dd></div>
+      <div><dt>Видеокарта</dt><dd>RTX 3060</dd></div>
+      <div><dt>Оперативная память</dt><dd>16 ГБ</dd></div>
+      <div><dt>Накопитель</dt><dd>512 ГБ</dd></div>
+    </dl>
+    <div class="preview-bottom"><span class="tiny-indicator" aria-hidden="true"></span> Параметры для оценки</div>
+  </aside>
+</section>
+<section class="capabilities" aria-label="Возможности">
+  <div><strong>02</strong><span>Типа устройств</span></div>
+  <div><strong>ML</strong><span>Модель Random Forest</span></div>
+  <div><strong>50</strong><span>Последних оценок в истории</span></div>
+</section>
+{% endblock %}
